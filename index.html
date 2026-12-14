@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="theme-color" content="#32170f" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sanatana Dharma Hub — Temples, Kula Devata Sambaram, Pooja Vidhi &amp; Spiritual Discipline</title>
+  <style>
+    :root {
+      --bg: #fff8ed; --card: #fffdf8; --ink: #2b160c; --mut: #725543;
+      --sf: #b94720; --gold: #e8ad35; --deep: #32170f; --line: #ead7b9;
+    }
+    [data-theme=dark] {
+      --bg: #1c110b; --card: #2a1a12; --ink: #fbeedd; --mut: #d3b8a0;
+      --line: #4a3022; --sf: #ff8a50; color-scheme: dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --bg: #1c110b; --card: #2a1a12; --ink: #fbeedd; --mut: #d3b8a0;
+        --line: #4a3022; --sf: #ff8a50; color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Georgia, 'Segoe UI', system-ui, sans-serif; }
+     .hero {
+      background: linear-gradient(115deg, rgba(30, 10, 4, .72), rgba(35, 12, 4, .40)), url('assets/tirumala-temple.jpg') center/cover no-repeat;
+      color: #fff; text-align: center; padding: 3.2rem 1rem 2.4rem;
+      border-bottom: 4px solid var(--gold); position: relative;
+    }
+    .theme-btn {
+      position: absolute; top: 1rem; right: 1rem; background: rgba(59, 26, 13, 0.85);
+      color: #ffe082; border: 1px solid var(--gold); border-radius: 20px; padding: .35rem .8rem; cursor: pointer; font: inherit; font-size: .85rem;
+    }
+    .hero h1 { margin: 0 0 .5rem; color: #ffe082; font-size: clamp(1.8rem, 5vw, 2.8rem); text-shadow: 0 2px 10px rgba(0,0,0,0.75); }
+    .hero p { max-width: 860px; margin: 0 auto .8rem; color: #fff3d6; font-size: 1.05rem; }
+    .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; margin-top: 1.1rem; }
+    .hero-badges a, .hero-badges button {
+      background: var(--gold); color: var(--deep); border: 0; border-radius: 20px;
+      padding: .48rem 1rem; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    }
+    nav { display: flex; gap: .4rem; overflow-x: auto; background: var(--deep); padding: .65rem; position: sticky; top: 0; z-index: 10; }
+    nav button { flex: none; background: 0; color: #ffe082; border: 1px solid #7a5040; border-radius: 20px; padding: .42rem .88rem; cursor: pointer; font: inherit; font-size: .9rem; }
+    nav button.on { background: var(--gold); color: var(--deep); border-color: var(--gold); font-weight: 700; }
+    main { max-width: 1240px; margin: auto; padding: 1.1rem; }
+    #q { width: 100%; padding: .88rem 1.1rem; font: inherit; border: 2px solid var(--gold); border-radius: 12px; background: var(--card); color: var(--ink); }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .85rem 0; }
+    .chips button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 16px; padding: .3rem .78rem; cursor: pointer; font: inherit; font-size: .85rem; }
+    .chips button.on { background: var(--sf); color: #fff; border-color: var(--sf); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.15rem; margin-top: 1rem; }
+     .card { background: var(--card); border-radius: 18px; border-top: 5px solid var(--sf); box-shadow: 0 8px 26px rgba(62,35,15,.10); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
+     .card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .cb { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; }
+    .row { display: flex; justify-content: space-between; gap: .5rem; align-items: start; }
+    h3 { margin: 0; color: var(--sf); font-size: 1.15rem; }
+    .sub { color: var(--mut); font-size: .88rem; margin: .15rem 0 .5rem; font-weight: 600; }
+    .cb p { margin: .4rem 0; }
+    .mantra { background: rgba(255, 179, 0, .18); border-left: 4px solid var(--gold); padding: .55rem .75rem; border-radius: 6px; font-weight: 600; }
+    .ic { background: 0; border: 0; font-size: 1.4rem; cursor: pointer; color: var(--sf); }
+    ol.st { padding-left: 0; list-style: none; margin: .5rem 0; }
+    ol.st li { margin: .32rem 0; }
+    ol.st label { cursor: pointer; }
+    ol.st input { margin-right: .5rem; accent-color: var(--sf); }
+    .bar { height: 8px; background: var(--line); border-radius: 6px; overflow: hidden; margin-top: .4rem; }
+    .bar i { display: block; height: 100%; background: var(--sf); }
+    .links { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: auto; padding-top: .75rem; }
+    .links a, .links button, .btn { background: var(--gold); color: var(--deep); text-decoration: none; border: 0; border-radius: 8px; padding: .38rem .75rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin-top: 1.15rem; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; text-align: center; cursor: pointer; color: var(--ink); font: inherit; font-weight: 600; }
+    .big { font-size: 1.55rem; }
+    .jp { display: block; margin: 1rem auto; width: 215px; height: 215px; border-radius: 50%; border: 8px solid var(--gold); background: var(--sf); color: #fff; font-size: 3.1rem; cursor: pointer; box-shadow: 0 6px 20px rgba(216,67,21,.35); }
+    .note { font-size: .85rem; color: var(--mut); }
+    .gal-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    footer { background: var(--deep); color: #fff3d6; text-align: center; padding: 1.9rem 1rem; margin-top: 2.5rem; border-top: 4px solid var(--gold); }
+    footer a { color: #ffe082; }\n    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #147d70; outline-offset: 3px; }\n    .card:hover { transform: translateY(-2px); transition: transform .18s ease, box-shadow .18s ease; box-shadow: 0 12px 30px rgba(62,35,15,.15); }\n    @media (max-width:600px) { main {padding:.75rem} .grid {grid-template-columns:1fr} .hero {padding-top:4rem} .card img {height:205px} }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <button class="theme-btn" onclick="toggleTheme()">🌓 Theme</button>
+    <h1>🕉️ Sanatana Dharma Hub</h1>
+    <p>All-India Temples, Kula Devata Sambaram, Step-by-Step Pooja Vidhi, Mantras, Devotional Videos, Sacred Photo Gallery &amp; Scientific Spiritual Discipline — Free for Every Devotee Worldwide</p>
+    <p class="note" style="color:#ffe082">Temple gallery contains AI-created illustrative artwork, not documentary photographs of the actual shrines. Verify architecture and access with official sources.</p>
+    <p class="note" style="color:#ffe082">Loka Samasta Sukhino Bhavantu — Authored by Venkateswara Rao Banday (VB)</p>
+    <div class="hero-badges">
+      <button onclick="go('temples')">🛕 35+ Sacred Temples</button>
+      <button onclick="go('poojas')">🪔 Pooja &amp; Sambaram Checklists</button>
+      <button onclick="go('media')">▶️ Kola Sambaram &amp; Bhajan Videos</button>
+      <button onclick="go('gallery')">🖼️ Sacred Photo Gallery</button>
+      <a href="downloads/Pooja-Temple-Guide.pdf" download>📄 Download PDF</a>
+      <a href="downloads/Pooja-Temple-Guide.docx" download>📝 Download Word</a>
+      <a href="downloads/Spiritual-Discipline-Presentation.pptx" download>📊 Download PPT</a>
+    </div>
+  </header>
+
+  <nav id="nav"></nav>
+
+  <main>
+    <input id="q" type="search" placeholder="Search Veerabhadra Swamy, Kola Sambaram, Ayodhya Ram Mandir, Vijayawada Kanaka Durga, Madurai Meenakshi, Sabarimala, Annavaram, Kedarnath, Somnath, Puri…" aria-label="Search" />
+    <div id="v"></div>
+  </main>
+
+  <footer>
+    <p><strong>Venkateswara Rao Banday (VB)</strong> · Senior IT Programme &amp; PMO Director | Operations, Supply Chain &amp; Commercial Leader · London, UK</p>
+    <p>Full UK Right to Work (No Sponsorship Required) · Email: <a href="mailto:venkatesh.banday@gmail.com">venkatesh.banday@gmail.com</a> · UK: <a href="tel:+447391522993">+44 7391 522993</a></p>
+    <p>
+      <a href="https://github.com/venkatbanday/pmo-nexus-command" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://venkatbanday.github.io/venkateswararao-banday-portfolio/" target="_blank" rel="noopener">Portfolio</a> ·
+      <a href="https://www.linkedin.com/in/venkateswararao-banday" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <p class="note" style="color:#e8cfa8">Yoga and meditation are general wellbeing practices, not medical treatment. Practise gently and consult a qualified professional where appropriate.</p>
+    <p class="note" style="color:#e8cfa8">Dates, darshan timings, and official portals change — always verify with the temple or local panchangam before travelling.</p>
+  </footer>
+
+  <script>
+    const IMG = {
+      hero: 'assets/tirumala-temple.jpg',
+      tirumala: 'assets/tirumala-temple.jpg', ayodhya: 'assets/ayodhya-ram-mandir.jpg', madurai: 'assets/madurai-meenakshi.jpg',
+      kedarnath: 'assets/kedarnath-temple.jpg', puri: 'assets/puri-jagannath.jpg', somnath: 'assets/somnath-temple.jpg',
+      varanasi: 'assets/varanasi-ghats.jpg', rameswaram: 'assets/rameswaram-corridor.jpg', sabarimala: 'assets/sabarimala-temple.jpg',
+      gop: 'assets/temple-gopuram-banner.jpg',
+      sat: 'assets/satyanarayana-varalakshmi-pooja.jpg',
+      ayy: 'assets/ayyappa-padi-pooja.jpg',
+      kar: 'assets/karthika-pournami-deepotsavam.jpg',
+      gan: 'assets/ganesh-chaturthi-pooja.jpg',
+      vee: 'assets/veerabhadra-night-sambaram.jpg',
+      ayo: 'assets/ayodhya-vijayawada-temples.jpg',
+      kol: 'assets/venkateswara-kola-sambaram.jpg',
+      jyo: 'assets/jyotirlinga-coastal-temple.jpg',
+      ked: 'assets/kedarnath-himalayan-temple.jpg',
+      pur: 'assets/jagannath-puri-rath-yatra.jpg'
+    };
+
+    const $ = s => document.querySelector(s);
+    const S = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+    const P = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+    const mp = q => 'https://www.google.com/maps/search/' + encodeURIComponent(q);
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      const nxt = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nxt);
+      P('theme', nxt);
+    }
+    const savedTheme = S('theme', null);
+    if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+    let fav = S('fav', []), done = S('done', {}), days = S('days', []), jc = S('jc', { n: 0, r: 0 }), tab = 'home', st = 'All', jm = 'Om Namah Shivaya';
+
+    const D = {
+      temples: [
+        {
+          i: 'veerabhadra', t: 'Sri Veerabhadra Swamy Temple & Night Sambaram', s: 'Andhra Pradesh & Telangana · Kula Devata (Shiva)', im: 'vee',
+          b: 'Revered family deity (Kula Devata) at Pattiseema (Godavari Island), Lepakshi, Kuravi, Rachakonda & Yedupayala. Famous for sacred Night Pooja & Sambaram with Agni Gundam, Veerabhadra Khadgam, and Dappu drums.',
+          h: 'Pattiseema via Rajahmundry/Polavaram; Lepakshi via Hindupur/Bengaluru; Kuravi via Warangal/Mahabubabad. Night Sambaram is held on Maha Shivaratri, Karthika Somavaram & family vows.',
+          l: [['Lepakshi Portal', 'https://tms.ap.gov.in'], ['Kuravi Portal', 'https://kuraviveerabhadraswamy.telangana.gov.in']],
+          q: 'Pattiseema Sri Veerabhadra Swamy Temple', v: 'Veerabhadra Swamy Sambaram Night Pooja Khadgam'
+        },
+        {
+          i: 'tirumala', t: 'Tirumala Tirupati Sri Venkateswara Swamy & Kola Sambaram', s: 'Andhra Pradesh · Lord Vishnu', im: 'tirumala',
+          b: 'World’s most visited sacred hill shrine. Renowned for Annual Srivari Brahmotsavams, Garuda Seva, and vibrant Kola Sambaram (traditional stick dance / Kolattam processions) along the Four Mada Streets.',
+          h: 'Fly to Tirupati (TIR) or train to Tirupati; APSRTC bus or walk up Alipiri / Srivari Mettu steps. Book Special Entry Darshan 60–90 days ahead.',
+          l: [['Official TTD Portal', 'https://ttdevasthanams.ap.gov.in']],
+          q: 'Tirumala Venkateswara Temple', v: 'Tirupati Venkateswara Swamy Kola Sambaram Kolattam'
+        },
+        {
+          i: 'ayodhya', t: 'Ayodhya Sri Ram Janmabhoomi Mandir', s: 'Uttar Pradesh · Lord Rama', im: 'ayodhya',
+          b: 'Grand Nagara-style temple at the birthplace of Lord Sri Rama. Attend Shringar Aarti (6:30 AM), Sandhya Aarti (7:30 PM), and evening Saryu Ghat Nitya Maha Aarti.',
+          h: 'Fly to Maharishi Valmiki International Airport Ayodhya (AYJ) or take trains to Ayodhya Dham Junction (AY). Book free Sugam/Special Darshan passes online.',
+          l: [['Official Trust Portal', 'https://srjbtkshetra.org']],
+          q: 'Shri Ram Janmabhoomi Mandir Ayodhya', v: 'Ayodhya Ram Mandir Sandhya Aarti Live'
+        },
+        {
+          i: 'vijayawada', t: 'Vijayawada Sri Kanaka Durga Ammavari Temple', s: 'Andhra Pradesh · Shakti (Indrakeeladri)', im: 'ayo',
+          b: 'Iconic Swayambhu Goddess Kanaka Durga shrine atop Indrakeeladri Hill overlooking the River Krishna. Famous for 10-day Dasara Sharannavaratri Alankarams and Teppotsavam.',
+          h: 'Vijayawada Junction (BZA) is 3 km away; Gannavaram Airport (VGA) is 22 km. Ghat road buses, lifts, and sacred steps available.',
+          l: [['Official Temple Site', 'https://kanakadurgamma.org']],
+          q: 'Sri Kanaka Durga Temple Vijayawada', v: 'Vijayawada Kanaka Durga Temple Dasara Alankaram'
+        },
+        {
+          i: 'madurai', t: 'Madurai Arulmigu Meenakshi Sundareswarar Temple', s: 'Tamil Nadu · Goddess Parvati & Shiva', im: 'madurai',
+          b: 'Historic 14-gopuram Dravidian temple on the Vaigai River with the Hall of 1,000 Pillars. Do not miss the sacred 9:30 PM Palliarai (night chamber ceremony).',
+          h: 'Madurai Airport (IXM) and Madurai Junction (MDU) are minutes away in the heart of the city. Traditional dress code enforced.',
+          l: [['Official HRCE Site', 'https://maduraimeenakshi.hrce.tn.gov.in']],
+          q: 'Meenakshi Amman Temple Madurai', v: 'Madurai Meenakshi Temple Night Ceremony Palliarai'
+        },
+        {
+          i: 'sabarimala', t: 'Sabarimala Sri Dharma Sastha (Lord Ayyappa) Temple', s: 'Kerala · Lord Ayyappa', im: 'ayy',
+          b: 'Forest hill shrine inside Periyar Tiger Reserve. Pilgrims observe 41-day Mandala Vratham, carry Irumudi Kettu, bathe in Pamba, and ascend the 18 sacred golden steps (Pathinettam Padi).',
+          h: 'Kochi (COK) or Thiruvananthapuram (TRV) airport; train to Chengannur/Kottayam, drive to Pamba and trek 4.5 km up Neelimala.',
+          l: [['Virtual-Q Portal', 'https://sabarimalaonline.org']],
+          q: 'Sabarimala Ayyappa Temple', v: 'Sabarimala Padi Pooja Harivarasanam'
+        },
+        {
+          i: 'annavaram', t: 'Annavaram Sri Veera Venkata Satyanarayana Swamy', s: 'Andhra Pradesh · Lord Vishnu', im: 'sat',
+          b: 'Sacred Ratnagiri Hill temple overlooking the Pampa River where thousands perform Samuhika Satyanarayana Vratham daily and receive leaf-wrapped wheat prasadam.',
+          h: 'Annavaram railway station (ANV, 3 km); airports at Rajahmundry (RJA, 80 km) and Visakhapatnam (VTZ, 125 km).',
+          l: [['Official Site', 'https://annavaramdevasthanam.nic.in']],
+          q: 'Annavaram Satyanarayana Swamy Temple', v: 'Annavaram Satyanarayana Swamy Vratham'
+        },
+        {
+          i: 'srisailam', t: 'Srisailam Sri Bhramaramba Mallikarjuna Swamy', s: 'Andhra Pradesh · Jyotirlinga & Shakti Peetha', im: 'gop',
+          b: 'Unique sacred kshetra uniting one of the 12 Jyotirlingas and one of the 18 Maha Shakti Peethas in the Nallamala hills along the Krishna River.',
+          h: 'Hyderabad Airport (HYD, 215 km) or Markapur Road Railway Station (85 km) with frequent APSRTC buses.',
+          l: [['Official Temple Site', 'https://srisailadevasthanam.org']],
+          q: 'Srisailam Mallikarjuna Temple', v: 'Srisailam Mallikarjuna Swamy Darshan'
+        },
+        {
+          i: 'simhachalam', t: 'Simhachalam Sri Varaha Lakshmi Narasimha Swamy', s: 'Andhra Pradesh · Lord Narasimha', im: 'gop',
+          b: 'Ancient hill temple near Visakhapatnam where Lord Narasimha is covered in sandalwood paste year-round except on Akshaya Tritiya (Nijaroopa Darshanam).',
+          h: 'Visakhapatnam Airport (VTZ, 12 km) and Simhachalam Station (SCM, 3 km).',
+          l: [['Official Temple Site', 'https://simhachalamdevasthanam.nic.in']],
+          q: 'Simhachalam Temple Visakhapatnam', v: 'Simhachalam Narasimha Swamy Chandanotsavam'
+        },
+        {
+          i: 'yadadri', t: 'Yadadri Sri Lakshmi Narasimha Swamy Temple', s: 'Telangana · Lord Narasimha', im: 'gop',
+          b: 'Magnificent black-granite cave temple on Yadagirigutta hill rebuilt in classic Agama architecture.',
+          h: 'Hyderabad (HYD, 85 km) via NH-163; Raigir Railway Station (5 km).',
+          l: [['Official Temple Site', 'https://yadagiriguttatemple.telangana.gov.in']],
+          q: 'Yadadri Lakshmi Narasimha Swamy Temple', v: 'Yadadri Temple Darshan Telangana'
+        },
+        {
+          i: 'kashi', t: 'Kashi Vishwanath Jyotirlinga & Ganga Aarti', s: 'Uttar Pradesh · Shiva (Jyotirlinga)', im: 'varanasi',
+          b: 'One of the 12 Jyotirlingas connected directly to the Ganga via the Kashi Vishwanath Dham Corridor. Perform early morning Ganga Snan and attend Dashashwamedh Ganga Aarti.',
+          h: 'Varanasi Airport (VNS) or Varanasi Junction; reach temple corridor via e-rickshaw or on foot.',
+          l: [['Official Site', 'https://shrikashivishwanath.org']],
+          q: 'Kashi Vishwanath Temple Varanasi', v: 'Kashi Vishwanath Mangala Aarti Ganga Aarti'
+        },
+        {
+          i: 'kedarnath', t: 'Kedarnath & Badrinath Char Dham Shrines', s: 'Uttarakhand · Himalayas (Shiva & Vishnu)', im: 'kedarnath',
+          b: 'High-altitude Himalayan shrines open May–November: Kedarnath Jyotirlinga at 3,583 m and Badrinath Dham on the Alaknanda River.',
+          h: 'Fly to Dehradun Jolly Grant (DED), drive to Rishikesh/Sonprayag, register on Uttarakhand Char Dham portal.',
+          l: [['Char Dham Portal', 'https://badrinath-kedarnath.gov.in']],
+          q: 'Kedarnath Temple Uttarakhand', v: 'Kedarnath Badrinath Yatra Darshan'
+        },
+        {
+          i: 'somnath', t: 'Somnath & Dwarkadhish Sacred Coastal Temples', s: 'Gujarat · First Jyotirlinga & Char Dham', im: 'somnath',
+          b: 'Somnath is the first of the 12 Jyotirlingas standing on the Arabian Sea shore; Dwarkadhish is Lord Krishna’s ancient kingdom shrine.',
+          h: 'Veraval Station (6 km from Somnath) and Dwarka Station (2 km from Dwarkadhish); nearest airports Diu (DIU) and Jamnagar (JGA).',
+          l: [['Somnath Trust', 'https://somnath.org'], ['Dwarkadhish Site', 'https://dwarkadhish.org']],
+          q: 'Somnath Temple Gujarat', v: 'Somnath Temple Aarti Dwarkadhish'
+        },
+        {
+          i: 'rameswaram', t: 'Rameswaram Arulmigu Ramanathaswamy Temple', s: 'Tamil Nadu · Jyotirlinga & Char Dham', im: 'rameswaram',
+          b: 'Famous for its 1,212-pillar corridors and 22 sacred Theertham wells where pilgrims bathe before Jyotirlinga darshan.',
+          h: 'Direct trains across Pamban Bridge to Rameswaram (RMM); nearest airport Madurai (IXM, 175 km).',
+          l: [['Official HRCE Site', 'https://rameswaramtemple.hrce.tn.gov.in']],
+          q: 'Ramanathaswamy Temple Rameswaram', v: 'Rameswaram 22 Kund Bath Temple Darshan'
+        },
+        {
+          i: 'puri', t: 'Puri Jagannath Temple & Rath Yatra', s: 'Odisha · Char Dham (Lord Jagannath)', im: 'puri',
+          b: '12th-century Kalinga temple famous for Mahaprasad cooked in earthen pots and the annual Rath Yatra chariot festival.',
+          h: 'Puri Railway Station (3 km); Biju Patnaik International Airport Bhubaneswar (BBI, 60 km).',
+          l: [['Official Temple Site', 'https://shreejagannatha.in']],
+          q: 'Shree Jagannath Temple Puri', v: 'Puri Jagannath Rath Yatra Live'
+        },
+        {
+          i: 'guruvayur', t: 'Guruvayur Sri Krishna Temple (Bhooloka Vaikuntha)', s: 'Kerala · Lord Krishna', im: 'gop',
+          b: 'Revered shrine of Guruvayurappan where devotees perform Thulabharam, Choroonu, and attend early morning Nirmalyam darshan at 3:00 AM.',
+          h: 'Guruvayur Railway Station (1 km); Kochi Airport (COK, 80 km). Traditional Kerala mundu/saree dress code.',
+          l: [['Official Devaswom', 'https://guruvayurdevaswom.in']],
+          q: 'Guruvayur Sri Krishna Temple', v: 'Guruvayur Temple Nirmalyam Darshan'
+        },
+        {
+          i: 'shani', t: 'Shani Shingnapur & Thirunallar Saneeswara Temples', s: 'Maharashtra & Puducherry · Lord Shani', im: 'gop',
+          b: 'India’s foremost shrines dedicated to Lord Saneeswara (Saturn) for relief from Sade Sati and Shani Dosha via sesame oil (Tailabhishekam) offerings.',
+          h: 'Shani Shingnapur via Shirdi Airport (SAG, 70 km); Thirunallar via Tiruchirappalli (TRZ) or Kumbakonam.',
+          l: [['Shingnapur Portal', 'https://shanishingnapur.com']],
+          q: 'Shani Shingnapur Temple', v: 'Shani Shingnapur Thirunallar Temple Darshan'
+        },
+        {
+          i: 'shirdi', t: 'Shirdi Sri Sai Baba Samadhi Mandir', s: 'Maharashtra · Sai Baba', im: 'gop',
+          b: 'Global pilgrimage center teaching Shraddha (faith) and Saburi (patience), featuring Kakad Aarti (4:30 AM), Madhyan Aarti, Dhoop Aarti, and Shej Aarti.',
+          h: 'Direct flights to Shirdi Airport (SAG, 14 km) and trains to Sainagar Shirdi (SNSI, 3 km).',
+          l: [['Official Sansthan', 'https://sai.org.in']],
+          q: 'Shirdi Sai Baba Temple', v: 'Shirdi Sai Baba Kakad Aarti Live'
+        },
+        {
+          i: 'basara', t: 'Basara Sri Gnana Saraswati Matha Temple', s: 'Telangana · Goddess Saraswati', im: 'gop',
+          b: 'Ancient shrine on the banks of the Godavari River renowned for Aksharabhyasam (initiating young children into reading and writing).',
+          h: 'Direct trains to Basar Railway Station (BSX, 2 km); nearest airport Hyderabad (HYD, 210 km).',
+          l: [],
+          q: 'Basara Saraswati Temple', v: 'Basara Saraswati Temple Aksharabhyasam'
+        },
+        {
+          i: 'pushkar', t: 'Pushkar Brahma Temple & 12 Sacred Pushkaram Rivers', s: 'Rajasthan & All-India · Brahma & Sacred Rivers', im: 'kar',
+          b: 'Sacred Pushkar Sarovar & Jagatpita Brahma Mandir in Rajasthan, plus India’s 12 Pushkaram Rivers (Ganga, Yamuna, Saraswati, Narmada, Godavari, Krishna, Kaveri, Bhima, Tungabhadra, Sindhu, Pranahita, Tamraparni).',
+          h: 'Train to Ajmer Junction (15 km) or fly to Kishangarh (KQH, 40 km).',
+          l: [],
+          q: 'Brahma Temple Pushkar', v: 'Pushkar Sarovar Brahma Temple Aarti'
+        },
+        {
+          i: 'village', t: 'Village, Hill & Grama Devata Temples Without Websites', s: 'All-India · Offline Pilgrimage Protocol', im: 'gop',
+          b: 'Thousands of ancient family and village shrines have no website. Pin Google Maps coordinates, arrive for morning Abhishekam (6:00–10:30 AM) or evening Aarti (5:30–8:00 PM), dress modestly, and ask the local Archaka.',
+          h: 'Check local Panchangam for Pournami/Amavasya/Jatara dates and carry traditional offerings (coconut, bananas, betel leaves, flowers).',
+          l: [],
+          q: 'ancient Hindu temple near me', v: 'South Indian Village Temple Jatara Sambaram'
+        }
+      ,
+        {
+          i: 'akshardham', t: 'Swaminarayan Akshardham, Delhi', s: 'Delhi · Swaminarayan tradition', im: 'gop',
+          b: 'A major contemporary Hindu cultural complex known for carved stone architecture, exhibitions and devotional programming.',
+          h: 'Located in east Delhi; check the official visitor site for entry rules, timings and photography restrictions.',
+          l: [['Official Visitor Site', 'https://akshardham.com/']],
+          q: 'Swaminarayan Akshardham Delhi', v: 'Akshardham Delhi temple architecture'
+        },
+        {
+          i: 'belur', t: 'Chennakeshava Temple, Belur', s: 'Karnataka · Vishnu', im: 'gop',
+          b: 'Hoysala-era temple celebrated for detailed soapstone sculpture and ornate star-shaped architecture.',
+          h: 'Belur is commonly visited with Halebidu; verify local access and conservation rules.',
+          l: [['Karnataka Tourism', 'https://karnatakatourism.org/']],
+          q: 'Chennakeshava Temple Belur', v: 'Belur Chennakeshava temple sculpture'
+        },
+        {
+          i: 'khajuraho', t: 'Kandariya Mahadeva Temple, Khajuraho', s: 'Madhya Pradesh · Shiva', im: 'gop',
+          b: 'UNESCO-listed temple architecture within the Khajuraho Group of Monuments.',
+          h: 'Visit through the Archaeological Survey of India monument ticketing arrangements.',
+          l: [['ASI', 'https://asi.nic.in/']],
+          q: 'Kandariya Mahadeva Temple Khajuraho', v: 'Khajuraho Kandariya Mahadeva temple'
+        },
+        {
+          i: 'konark', t: 'Konark Sun Temple', s: 'Odisha · Surya', im: 'gop',
+          b: 'UNESCO World Heritage monument conceived as the monumental stone chariot of Surya.',
+          h: 'Near Puri and Bhubaneswar; check ASI access and conservation notices.',
+          l: [['ASI', 'https://asi.nic.in/']],
+          q: 'Konark Sun Temple Odisha', v: 'Konark Sun Temple architecture'
+        },
+        {
+          i: 'vaishnodevi', t: 'Shri Mata Vaishno Devi Bhawan', s: 'Jammu & Kashmir · Shakti', im: 'gop',
+          b: 'Important Shakti pilgrimage in the Trikuta hills; registration is required for the yatra.',
+          h: 'Use the official Shrine Board portal for registration, route advisories and weather updates.',
+          l: [['Official Shrine Board', 'https://www.maavaishnodevi.org/']],
+          q: 'Vaishno Devi Bhawan', v: 'Vaishno Devi yatra official'
+        },
+        {
+          i: 'padmanabha', t: 'Sree Padmanabhaswamy Temple', s: 'Kerala · Lord Vishnu', im: 'gop',
+          b: 'Historic Vishnu temple in Thiruvananthapuram, noted for its Dravidian-style gopuram and traditions.',
+          h: 'Follow the temple’s current dress code and visitor instructions.',
+          l: [['Official Temple Site', 'https://www.sreepadmanabhaswamytemple.org/']],
+          q: 'Sree Padmanabhaswamy Temple', v: 'Padmanabhaswamy temple darshan'
+        },
+        {
+          i: 'chamundeshwari', t: 'Chamundeshwari Temple, Mysuru', s: 'Karnataka · Goddess Chamundeshwari', im: 'gop',
+          b: 'Hilltop shrine associated with Mysuru and the Navaratri tradition.',
+          h: 'Access via Mysuru city; confirm festival traffic and temple schedules locally.',
+          l: [['Karnataka Tourism', 'https://karnatakatourism.org/']],
+          q: 'Chamundeshwari Temple Mysore', v: 'Chamundeshwari Temple Mysuru'
+        },
+        {
+          i: 'tiruchendur', t: 'Subramaniya Swamy Temple, Tiruchendur', s: 'Tamil Nadu · Lord Murugan', im: 'gop',
+          b: 'Seaside Murugan temple and one of the Arupadai Veedu pilgrimage sites.',
+          h: 'Tiruchendur has rail and road connections; check local sea and weather advisories.',
+          l: [['Tamil Nadu HR&CE', 'https://hrce.tn.gov.in/']],
+          q: 'Tiruchendur Murugan Temple', v: 'Tiruchendur temple Skanda Sashti'
+        },
+        {
+          i: 'palani', t: 'Dhandayuthapani Swamy Temple, Palani', s: 'Tamil Nadu · Lord Murugan', im: 'gop',
+          b: 'Major Murugan pilgrimage centre in the Palani hills, known for its hill shrine and kavadi traditions.',
+          h: 'Check rope-car/winch operation notices and current pilgrimage arrangements.',
+          l: [['Tamil Nadu HR&CE', 'https://hrce.tn.gov.in/']],
+          q: 'Palani Murugan Temple', v: 'Palani Dhandayuthapani temple'
+        },
+        {
+          i: 'udupi', t: 'Sri Krishna Matha, Udupi', s: 'Karnataka · Lord Krishna', im: 'gop',
+          b: 'Important Madhva Vaishnava centre known for its distinctive Kanakana Kindi darshan tradition.',
+          h: 'Check the Matha’s local schedule and festival announcements.',
+          l: [['Udupi Tourism', 'https://www.udupitourism.com/']],
+          q: 'Udupi Sri Krishna Matha', v: 'Udupi Krishna Matha Paryaya'
+        },
+        {
+          i: 'mahabodhi', t: 'Mahabodhi Temple, Bodh Gaya', s: 'Bihar · Buddhist sacred site', im: 'gop',
+          b: 'A UNESCO World Heritage pilgrimage site associated with the Buddha’s enlightenment; included as part of the wider Dharmic heritage landscape.',
+          h: 'Respect site-specific customs and international visitor guidance.',
+          l: [['UNESCO World Heritage', 'https://whc.unesco.org/en/list/1056/']],
+          q: 'Mahabodhi Temple Bodh Gaya', v: 'Mahabodhi Temple Bodh Gaya'
+        },
+        {
+          i: 'bali', t: 'Pura Besakih, Bali', s: 'Indonesia · Balinese Hinduism', im: 'gop',
+          b: 'Known as Bali’s Mother Temple, this large temple complex is central to Balinese Hindu religious life.',
+          h: 'Use a local licensed guide where required and follow ceremonial access restrictions.',
+          l: [['Indonesia Travel', 'https://www.indonesia.travel/']],
+          q: 'Besakih Mother Temple Bali', v: 'Besakih Mother Temple Bali'
+        },
+        {
+          i: 'angkor', t: 'Angkor Wat, Cambodia', s: 'Cambodia · Historic Hindu-Buddhist heritage', im: 'gop',
+          b: 'A monumental temple complex originally dedicated to Vishnu and later associated with Buddhist worship.',
+          h: 'Check the official Angkor ticketing and visitor guidance before travel.',
+          l: [['Angkor Enterprise', 'https://www.angkorenterprise.gov.kh/']],
+          q: 'Angkor Wat Cambodia', v: 'Angkor Wat Hindu temple history'
+        },
+        {
+          i: 'prambanan', t: 'Prambanan Temple, Indonesia', s: 'Indonesia · Shiva, Vishnu & Brahma', im: 'gop',
+          b: 'A major 9th-century Hindu temple compound dedicated to the Trimurti.',
+          h: 'Check official visitor information and access arrangements.',
+          l: [['Indonesia Travel', 'https://www.indonesia.travel/']],
+          q: 'Prambanan Temple Indonesia', v: 'Prambanan Hindu temple Indonesia'
+        },
+        {
+          i: 'murugan-batu', t: 'Batu Caves Murugan Shrine, Malaysia', s: 'Malaysia · Lord Murugan', im: 'gop',
+          b: 'A prominent Hindu pilgrimage site near Kuala Lumpur, especially associated with Thaipusam.',
+          h: 'Check festival crowd management, access and local visitor guidance.',
+          l: [['Tourism Malaysia', 'https://www.malaysia.travel/']],
+          q: 'Batu Caves Murugan Temple Malaysia', v: 'Batu Caves Thaipusam'
+        }
+      ],
+      poojas: [
+        {
+          i: 'veerapooja', t: 'Sri Veerabhadra Swamy Night Pooja & Sambaram', s: 'Kula Devata · Tuesdays, Sundays & Maha Shivaratri', im: 'vee',
+          b: 'Traditional night worship and festive Sambaram invoking Sri Veerabhadra Swamy for family protection, courage, and removal of negativity.',
+          st: [
+            'Purify altar & install Veerabhadra Swamy image/Kalasham with Rudraksha & Vibhuti',
+            'Perform Ganapati Pooja & Sankalpam with family Gotra and names',
+            'Conduct Rudra Abhishekam with Panchamritam, milk, curd, honey & Bilva leaves',
+            'Chant Sri Veerabhadra Ashtottara Shatanamavali & Veerabhadra Khadga Stotram',
+            'Light Agni Harathi / camphor flame with traditional Dappu drums & Sambaram chanting',
+            'Offer Panakam, Vadapappu, coconut, Pongali & distribute prasadam to devotees'
+          ],
+          v: 'Veerabhadra Swamy Sambaram Night Pooja'
+        },
+        {
+          i: 'satya', t: 'Sri Satyanarayana Swamy Vratham', s: 'Pournami / Ekadashi · Lord Vishnu', im: 'sat',
+          b: 'Auspicious household vratham for truth, harmony, and prosperity.',
+          st: [
+            'Clean the space, take sacred bath & spread new cloth over rice',
+            'Establish sacred Kalasham with mango leaves & coconut',
+            'Invoke Lord Ganapati, Navagrahas & Ashta Dikpalakas',
+            'Offer Panchamritam, Tulasi & yellow flowers',
+            'Read all 5 chapters of Sri Satyanarayana Vratha Katha',
+            'Perform Maha Aarti & offer Sapada Bhakshya (wheat rava kesari) prasadam'
+          ],
+          v: 'Satyanarayana Swamy Vratham Full Pooja Vidhanam'
+        },
+        {
+          i: 'vara', t: 'Sri Varalakshmi Vratham', s: 'Friday before Shravana Pournami · Goddess Lakshmi', im: 'sat',
+          b: 'Invokes Ashta Lakshmi (8 forms of wealth, health, wisdom & family grace).',
+          st: [
+            'Decorate brass/silver Lakshmi Kalasham with turmeric, kumkum & blouse piece',
+            'Invoke Lord Ganapati & worship the sacred 9-knot yellow Toram thread',
+            'Chant Sri Lakshmi Ashtottara Shatanamavali & Lalitha Sahasranamam',
+            'Offer 9 varieties of Naivedyam (pulihora, payasam, vadalu, fruits)',
+            'Perform Karpoora Aarti & share Tambulam with women and elders'
+          ],
+          v: 'Varalakshmi Vratham Pooja Vidhanam'
+        },
+        {
+          i: 'padi', t: 'Sri Ayyappa Padi Pooja (18 Sacred Steps)', s: 'Mandala & Makaravilakku Season · Lord Ayyappa', im: 'ayy',
+          b: 'Honours the 18 sacred steps of Sabarimala symbolizing mastery over senses and passions.',
+          st: [
+            'Decorate the 18 steps with silk cloth, jasmine & marigold garlands',
+            'Place brass oil lamps on all 18 steps and perform Ganapati Homam',
+            'Invoke Lord Dharma Sastha step-by-step with Saranu Gosha',
+            'Light camphor and ghee lamps while singing Harivarasanam',
+            'Offer Appam, Aravana Payasam & conduct Annadanam'
+          ],
+          v: 'Ayyappa Padi Pooja Full Procedure'
+        },
+        {
+          i: 'karthika', t: 'Karthika Pournami & 365 Wicks Deepotsavam', s: 'Karthika Month Full Moon · Shiva & Vishnu', im: 'kar',
+          b: 'Sacred festival of light celebrating Shiva’s Tripurasura victory and Vishnu’s Damodara Leela.',
+          st: [
+            'Take early morning Karthika Snanam before sunrise',
+            'Observe fasting until moonrise & visit Shiva/Vishnu temple',
+            'At dusk light cow-ghee lamps near Tulasi Kota and float lamps in water',
+            'Light a bundle of 365 cotton wicks soaked in cow ghee (one per day of the year)',
+            'Chant Shiva Panchakshari & Vishnu Sahasranamam'
+          ],
+          v: 'Karthika Pournami 365 Wicks Deepam Pooja'
+        },
+        {
+          i: 'ganesh', t: 'Sri Ganesh Chaturthi (Vinayaka Chavithi)', s: 'Bhadrapada Shukla Chaturthi · Lord Ganesha', im: 'gan',
+          b: 'Eco-friendly clay Ganesha worship for wisdom and obstacle removal.',
+          st: [
+            'Install an unpainted eco-friendly clay Ganesha idol on a wooden peetham',
+            'Perform Prana Pratishtha & Shodashopachara Pooja',
+            'Offer 21-Patri sacred leaves & green Durva grass',
+            'Offer 21 steamed Modaks / Undrallu & read Syamantaka Mani Katha',
+            'Perform eco-friendly Visarjan in a clean water bucket at home and water plants'
+          ],
+          v: 'Ganesh Chaturthi Vinayaka Chavithi Pooja Vidhanam'
+        }
+      ],
+      gods: [
+        { i: 'g1', t: 'Lord Veerabhadra Swamy', s: 'Tuesday, Sunday & Shivaratri · Kula Devata', m: 'Om Sri Veerabhadraya Namaha', b: 'Fierce protector form of Lord Shiva; worshipped in night Sambaram rituals.', v: 'Veerabhadra Swamy Khadgam Stotram' },
+        { i: 'g2', t: 'Lord Ganesha', s: 'Tuesday & Chaturthi · First Worshipped', m: 'Om Gam Ganapataye Namaha', b: 'Remover of obstacles and lord of wisdom and auspicious beginnings.', v: 'Ganesha Pancharatnam MS Subbulakshmi' },
+        { i: 'g3', t: 'Lord Venkateswara & Vishnu', s: 'Saturday & Ekadashi · Preserver', m: 'Om Namo Venkatesaya / Om Namo Narayanaya', b: 'Sustainer of Dharma; celebrated in Tirupati Brahmotsavam & Kola Sambaram.', v: 'Sri Venkateswara Suprabhatam' },
+        { i: 'g4', t: 'Lord Sri Rama', s: 'Rama Navami & Saturdays · Maryada Purushottama', m: 'Sri Rama Jaya Rama Jaya Jaya Rama', b: 'Embodiment of truth, duty, and righteous leadership at Ayodhya.', v: 'Sri Rama Raksha Stotram' },
+        { i: 'g5', t: 'Goddess Kanaka Durga & Meenakshi', s: 'Friday & Navaratri · Adi Parashakti', m: 'Om Dum Durgayai Namaha / Om Aim Hreem Kleem', b: 'Supreme Divine Mother of Vijayawada Indrakeeladri & Madurai.', v: 'Aigiri Nandini Mahishasura Mardini' },
+        { i: 'g6', t: 'Lord Shiva (Mahadeva)', s: 'Monday & Pradosham · Adiyogi', m: 'Om Namah Shivaya', b: 'Source of Yoga, cosmic stillness, and liberation.', v: 'Sri Rudram Namakam Chamakam' },
+        { i: 'g7', t: 'Lord Ayyappa (Dharma Sastha)', s: 'Saturday & Mandala · Sabarimala', m: 'Swamiye Saranam Ayyappa', b: 'Symbol of 41-day disciplined austerity, equality, and self-mastery.', v: 'Harivarasanam KJ Yesudas' },
+        { i: 'g8', t: 'Lord Hanuman', s: 'Tuesday & Saturday · Chiranjeevi', m: 'Om Sri Hanumate Namaha', b: 'Unshakable devotion, courage, and strength.', v: 'Hanuman Chalisa Traditional' }
+      ],
+      fest: [
+        { i: 'f1', t: 'Makar Sankranti', s: 'January 14–15', b: 'Solar transition into Uttarayana; harvest gratitude and Surya worship.' },
+        { i: 'f2', t: 'Maha Shivaratri & Veerabhadra Sambaram', s: 'February–March', b: 'All-night Shiva jagaran, Rudra Abhishekam, and Kula Devata Veerabhadra night sambaram.' },
+        { i: 'f3', t: 'Ugadi & Sri Rama Navami', s: 'March–April', b: 'New Year Ugadi Pachadi followed by Sri Rama Kalyanam and Ayodhya celebrations.' },
+        { i: 'f4', t: 'Varalakshmi Vratham & Krishna Janmashtami', s: 'August', b: 'Shravana Friday Ashta Lakshmi worship and midnight Sri Krishna birth celebration.' },
+        { i: 'f5', t: 'Ganesh Chaturthi', s: 'August–September', b: '10-day eco-friendly clay Vinayaka festival.' },
+        { i: 'f6', t: 'Sharad Navaratri & Tirupati Brahmotsavam (Kola Sambaram)', s: 'September–October', b: 'Vijayawada Kanaka Durga Alankarams, Madurai Navaratri, and Tirupati Brahmotsavam Kola Sambaram.' },
+        { i: 'f7', t: 'Deepavali & Karthika Pournami', s: 'October–November', b: 'Festival of Lights followed by 365-wick Karthika Deepotsavam.' },
+        { i: 'f8', t: 'Sabarimala Mandala & Makaravilakku', s: 'November–January', b: '41-day Ayyappa vratham, Padi Pooja, and Makara Jyothi darshan.' }
+      ].map(x => ({ ...x, l: [['Check This Year’s Date', 'https://www.google.com/search?q=' + encodeURIComponent(x.t + ' date')]] })),
+      media: [
+        ['Veerabhadra Swamy Night Sambaram & Khadgam', 'Kula Devata Rituals & Folk Drums', 'Veerabhadra Swamy Sambaram Night Pooja Khadgam'],
+        ['Tirupati Venkateswara Swamy Kola Sambaram', 'Brahmotsavam Kolattam & Procession', 'Tirupati Venkateswara Swamy Kola Sambaram Kolattam'],
+        ['Sri Venkateswara Suprabhatam', 'M.S. Subbulakshmi Classic', 'Sri Venkateswara Suprabhatam MS Subbulakshmi'],
+        ['Vijayawada Kanaka Durga Geethalu', 'Indrakeeladri Devi Hymns', 'Vijayawada Kanaka Durga Devotional Songs'],
+        ['Ayodhya Ram Mandir Aarti & Stuti', 'Sri Ramachandra Kripalu Bhajman', 'Ayodhya Ram Mandir Sandhya Aarti'],
+        ['Harivarasanam & Sabarimala Padi Pooja', '18 Steps Sacred Hymn', 'Harivarasanam Sabarimala Padi Pooja'],
+        ['Sri Rudram (Namakam & Chamakam)', 'Vedic Shiva Chanting', 'Sri Rudram Namakam Chamakam Chanting'],
+        ['Vishnu Sahasranamam & Lalitha Sahasranamam', '1,000 Sacred Names', 'Vishnu Sahasranamam Lalitha Sahasranamam'],
+        ['Hanuman Chalisa & Sai Kakad Aarti', 'Daily Strength & Peace', 'Hanuman Chalisa Shirdi Sai Kakad Aarti'],
+        ['Gayatri Mantra — Sanskrit Recitation', 'Pronunciation and meaning', 'Gayatri Mantra Sanskrit pronunciation meaning'],
+        ['Maha Mrityunjaya Mantra', 'Shiva mantra recitation', 'Maha Mrityunjaya mantra Sanskrit chanting'],
+        ['Lalitha Sahasranamam', 'Divine Mother devotional recitation', 'Lalitha Sahasranamam complete chanting'],
+        ['Bhagavad Gita — Chapter 12', 'Bhakti Yoga', 'Bhagavad Gita chapter 12 Sanskrit meaning recitation'],
+        ['Vishnu Shantakaram Dhyana Shloka', 'Peaceful Vishnu prayer', 'Shantakaram Bhujagashayanam Sanskrit'],
+        ['Daily Guided Meditation', 'Breath awareness and relaxation', 'guided breath awareness meditation 10 minutes'],
+        ['Beginner Surya Namaskar', 'Gentle yoga practice', 'beginner gentle surya namaskar yoga sequence']
+      ].map((a, k) => ({ i: 'm' + k, t: a[0], s: a[1], b: 'Watch authentic temple rituals, live aartis, and traditional chants on YouTube.', v: a[2] })),
+      yoga: [
+        { i:'y1', t:'Gentle Morning Surya Namaskar', s:'Daily movement · Beginner-friendly', b:'Begin with 3–6 comfortable rounds, moving slowly with breath. Modify or skip poses that cause pain; seek qualified instruction for injuries, pregnancy or health concerns.', v:'beginner gentle surya namaskar yoga sequence' },
+        { i:'y2', t:'Tadasana, Vrikshasana & Balancing', s:'Steadiness · 8–10 minutes', b:'Practise mountain pose and supported tree pose near a wall. Keep the breath natural and stop if dizzy.', v:'beginner tadasana vrikshasana yoga tutorial' },
+        { i:'y3', t:'Pawanmuktasana Joint-Loosening Series', s:'Gentle mobility · 8 minutes', b:'Use small, pain-free movements for ankles, knees, wrists and shoulders. Avoid forcing range of motion.', v:'pawanmuktasana series beginner yoga' },
+        { i:'y4', t:'Shavasana & Yoga Nidra', s:'Rest · 10–20 minutes', b:'Lie comfortably, support the knees if needed, and follow a guided body scan. Do not practise while driving or operating machinery.', v:'guided yoga nidra relaxation 15 minutes' }
+      ],
+      meditation: [
+        { i:'d1', t:'Breath Awareness', s:'5–10 minutes · Daily', b:'Sit comfortably. Notice the natural breath without holding or forcing it. When attention wanders, gently return to the breath.', v:'guided breath awareness meditation 10 minutes' },
+        { i:'d2', t:'Mantra Dhyana — Om', s:'5–15 minutes · Chant or listen', b:'Repeat Om softly at a comfortable pace, or listen inwardly. Keep the volume and breath gentle; stop if uncomfortable.', v:'Om chanting meditation 10 minutes' },
+        { i:'d3', t:'Metta / Maitri Meditation', s:'Compassion · 8 minutes', b:'Silently offer wishes for wellbeing to yourself, loved ones, neutral people and all beings: may all be safe, peaceful and free from suffering.', v:'loving kindness metta meditation guided' },
+        { i:'d4', t:'Evening Gratitude & Reflection', s:'Before sleep · 5 minutes', b:'Recall three things you are grateful for, reflect on one helpful action, and set a kind intention for tomorrow.', v:'evening gratitude meditation guided' }
+      ],
+      chants: [
+        { i:'c1', t:'Gayatri Mantra', s:'Savitur · Vedic prayer', m:'ॐ भूर्भुवः स्वः । तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि । धियो यो नः प्रचोदयात् ॥', b:'A revered Savitur prayer. Learn pronunciation and recitation from a trusted teacher or tradition.', v:'Gayatri mantra correct pronunciation meaning' },
+        { i:'c2', t:'Maha Mrityunjaya Mantra', s:'Shiva · Prayer for wellbeing', m:'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥', b:'A traditional Shiva mantra. Chant gently and respectfully; pronunciation varies by recitation lineage.', v:'Maha Mrityunjaya mantra Sanskrit chanting' },
+        { i:'c3', t:'Vishnu Shantakaram', s:'Vishnu · Peaceful contemplation', m:'शान्ताकारं भुजगशयनं पद्मनाभं सुरेशम् ।', b:'Opening words of a well-known Vishnu dhyana shloka; consult a complete text for the full verse.', v:'Shantakaram Bhujagashayanam Sanskrit' },
+        { i:'c4', t:'Hanuman Chalisa', s:'Hanuman · Devotion and courage', b:'A devotional Awadhi hymn traditionally recited in praise of Hanuman. Use a reliable edition for the complete text.', v:'Hanuman Chalisa traditional recitation' },
+        { i:'c5', t:'Lingashtakam', s:'Shiva · Stotra', b:'A devotional hymn in praise of the Shiva Linga. Learn the complete text and meaning from a trusted source.', v:'Lingashtakam Sanskrit meaning' },
+        { i:'c6', t:'Vishnu Sahasranama', s:'Vishnu · Thousand names', b:'A long-form stotra from the Mahabharata tradition. Break the recitation into manageable sections.', v:'Vishnu Sahasranamam Sanskrit chanting' }
+      ],
+      lib: [
+        { i: 'b1', t: 'Offline Printable Guides (PDF, Word & PowerPoint)', s: 'Included in Repo downloads/ Folder', b: 'Illustrated guides authored by Venkateswara Rao Banday (VB) with all 21 temples, Kula Devata Sambaram rituals, pooja steps, and scientific discipline proofs.', l: [['Download PDF Guide', 'downloads/Pooja-Temple-Guide.pdf'], ['Download Word Guide', 'downloads/Pooja-Temple-Guide.docx'], ['Download PowerPoint Deck', 'downloads/Spiritual-Discipline-Presentation.pptx'], ['Daily Sadhana / Yoga / Meditation PDF', 'downloads/Daily-Sadhana-Yoga-Meditation.pdf'], ['Home Pooja Quick Reference PDF', 'downloads/Home-Pooja-Quick-Reference.pdf'], ['Sacred Temples Pilgrimage PDF', 'downloads/Sacred-Temples-Pilgrimage-Companion.pdf'], ['Devotional Practice Workbook', 'downloads/Devotional-Practice-Workbook.docx'], ['Daily Devotion Yoga Meditation PPT', 'downloads/Daily-Devotion-Yoga-Meditation.pptx']] },
+        { i: 'b2', t: 'Srimad Bhagavad Gita (IIT Kanpur Supersite)', s: 'Scripture & Commentary', b: 'Complete Sanskrit verses, word-by-word meanings, and multi-language translations.', l: [['Read Online', 'https://gitasupersite.iitk.ac.in']] },
+        { i: 'b3', t: 'Vedas, Upanishads & Puranas Digital Archive', s: 'Sacred Texts Library', b: 'Open-access translations of Rigveda, Upanishads, Ramayana, and Mahabharata.', l: [['Open Archive', 'https://sacred-texts.com/hin/']] },
+        { i: 'b4', t: 'Gita Supersite — Sanskrit and Translations', s: 'IIT Kanpur', b: 'Explore Bhagavad Gita text, transliteration, word meanings and translations.', l: [['Open Gita Supersite', 'https://gitasupersite.iitk.ac.in/']] },
+        { i: 'b5', t: 'Sanskrit Documents Library', s: 'Stotras and Sanskrit texts', b: 'A searchable collection of Sanskrit texts; compare editions and verify readings with a trusted teacher.', l: [['Open Sanskrit Documents', 'https://sanskritdocuments.org/']] },
+        { i: 'b6', t: 'Digital Library of India — Cultural Heritage', s: 'Research and reference', b: 'Use library catalogues and digitised heritage material where available; check each item’s rights and provenance.', l: [['Open National Digital Library', 'https://ndl.iitkgp.ac.in/']] }
+      ],
+      sci: [
+        { i: 's1', t: 'How Belief in a Supreme Power Builds Self-Discipline', s: 'Ishvara Pranidhana & Dinacharya', b: 'Recognizing a higher cosmic order anchors daily routine (waking at Brahma Muhurta, cleanliness, truthfulness, and ethical restraint), reducing impulsive decisions and building lifelong resilience.' },
+        { i: 's2', t: 'Neuroscience of Om & Mantra Chanting', s: 'Vagus Nerve & Brainwave Coherence', b: 'Clinical EEG and fMRI studies show rhythmic chanting slows breathing to ~6 breaths/min, stimulating the vagus nerve, improving Heart Rate Variability (HRV), and increasing calm alpha/theta waves.' },
+        { i: 's3', t: 'Yoga, Pranayama & Dhyana Neuroplasticity', s: 'Harvard / MGH Meditation Findings', b: 'Consistent meditation and breathwork strengthen prefrontal cortex focus, expand hippocampal memory density, and down-regulate amygdala fear/stress reactivity.' }
+      ],
+      gallery: [
+        { i: 'p1', t: 'Sanatana Dharma Panorama Banner', s: 'assets/hero-banner.jpg', im: 'hero', b: 'Sacred temple gopuram, river ghats, lotus tank, and glowing Om mandala.' },
+        { i: 'p2', t: 'Sri Veerabhadra Swamy Night Sambaram', s: 'assets/veerabhadra-night-sambaram.jpg', im: 'vee', b: 'Kula Devata night worship with Agni Gundam, brass lamps, and traditional temple courtyard.' },
+        { i: 'p3', t: 'Tirupati Venkateswara Kola Sambaram', s: 'assets/venkateswara-kola-sambaram.jpg', im: 'tirumala', b: 'Illustrative temple view of Tirumala; confirm current darshan details with TTD. with traditional Kolattam stick dance along Mada Streets.' },
+        { i: 'p4', t: 'Ayodhya & Sacred River Ghat Temples', s: 'assets/ayodhya-vijayawada-temples.jpg', im: 'ayodhya', b: 'Illustrative view of the Ayodhya temple complex. and twilight ghat aarti.' },
+        { i: 'p5', t: 'Satyanarayana & Varalakshmi Altar', s: 'assets/satyanarayana-varalakshmi-pooja.jpg', im: 'sat', b: 'Traditional home vratham mandapam with Kalasham, turmeric-kumkum, and naivedyam.' },
+        { i: 'p6', t: 'Sabarimala 18 Steps Padi Pooja', s: 'assets/ayyappa-padi-pooja.jpg', im: 'ayy', b: 'Pathinettam Padi illuminated with brass oil lamps, floral garlands, and coconuts.' },
+        { i: 'p7', t: 'Karthika Pournami Deepotsavam', s: 'assets/karthika-pournami-deepotsavam.jpg', im: 'kar', b: 'Full-moon temple tank illuminated with hundreds of floating clay ghee lamps.' },
+        { i: 'p8', t: 'Eco-Friendly Ganesh Chaturthi', s: 'assets/ganesh-chaturthi-pooja.jpg', im: 'gan', b: 'Unpainted clay Ganesha idol with red hibiscus, durva grass, and steamed modaks.' },
+        { i: 'p9', t: 'Golden Dravidian Gopuram & Mandapam', s: 'assets/temple-gopuram-banner.jpg', im: 'gop', b: 'South Indian temple architecture with brass bells, kolam, and sacred Om radiance.' },
+        { i: 'p10', t: 'Coastal Jyotirlinga Temple (Somnath / Rameswaram)', s: 'assets/jyotirlinga-coastal-temple.jpg', im: 'jyo', b: 'Ancient stone Jyotirlinga shrine overlooking the ocean waves at sunrise.' },
+        { i: 'p11', t: 'Himalayan Char Dham Shrine (Kedarnath)', s: 'assets/kedarnath-himalayan-temple.jpg', im: 'kedarnath', b: 'Illustrative view of Kedarnath against the Himalayan range. framed by snow-clad Himalayan peaks at dawn.' },
+        { i: 'p12', t: 'Puri Jagannath Rath Yatra Chariots', s: 'assets/jagannath-puri-rath-yatra.jpg', im: 'puri', b: 'Illustrative view of Jagannath Puri and its Rath Yatra tradition. and grand decorated wooden chariots in morning light.' }
+      ]
+    };
+
+        D.plan = [
+      { i: 'pl1', t: 'Temple visit checklist', s: 'Plan · every temple', b: 'A calm, respectful visit starts with preparation.', st: ['Check darshan timings and booking on the official site', 'Dress modestly (traditional wear where required)', 'Carry ID, tickets and UPI or cash', 'Use cloakrooms or lockers for phones and leather items', 'Remove footwear before entering', 'Bring flowers, coconut or fruit only where permitted', 'Follow queues and the priests’ instructions', 'Donate only at official counters'], l: [['📍 Temples near me', 'https://www.google.com/maps/search/Hindu+temple+near+me']] },
+      { i: 'pl2', t: 'Pooja samagri shopping list', s: 'Plan · home pooja', b: 'Gather everything before you begin.', st: ['Kalash, mango leaves and coconut', 'Turmeric, kumkum and sandal paste', 'Flowers, garland, tulasi or durva', 'Incense, camphor, ghee lamp and wicks', 'Akshata (rice), betel leaves and nuts', 'Fruits and naivedyam', 'Panchamritam: milk, curd, honey, ghee, sugar', 'New cloth or yellow thread'] },
+      { i: 'pl3', t: 'Hill & Himalayan yatra packing', s: 'Plan · Char Dham, Sabarimala, Tirumala', b: 'For long walks, altitude and crowds.', st: ['Registration, permits and bookings', 'Warm layers and a rain jacket', 'Sturdy walking shoes', 'Personal medicines and a basic first-aid kit', 'Power bank and torch', 'Water bottle and light snacks', 'Travel insurance', 'Check weather and road advisories before leaving'] }];
+    D.gloss = [['Darshan', 'Seeing and being seen by the deity, the heart of a temple visit.'], ['Aarti', 'Waving lit lamps before the deity with song, as an act of devotion.'], ['Abhishekam', 'Ritual bathing of the deity with water, milk, honey and other offerings.'], ['Archana', 'Offering flowers while chanting the deity’s names.'], ['Prasadam', 'Blessed food offered to the deity and shared with devotees.'], ['Naivedyam', 'Food offered to the deity before it becomes prasadam.'], ['Sankalpam', 'A solemn resolve spoken at the start of a ritual, stating its purpose.'], ['Kalasha', 'Water pot topped with a coconut and mango leaves, symbolising the deity’s presence.'], ['Pradakshina', 'Walking clockwise around a shrine.'], ['Vratham', 'A vow or observance with fasting and worship.'], ['Japa', 'Repeating a mantra, often counted on 108 beads.'], ['Mantra', 'A sacred sound or phrase used in worship and meditation.'], ['Dharma', 'Right conduct and duty; the order that sustains life.'], ['Karma', 'Action and its consequences.'], ['Moksha', 'Liberation from the cycle of birth and death.'], ['Sadhana', 'Regular, disciplined spiritual practice.'], ['Tilak', 'A mark on the forehead (kumkum, sandal or vibhuti) showing devotion.'], ['Gopuram', 'The tall gateway tower of a South Indian temple.'], ['Panchang', 'The Hindu almanac listing tithi, nakshatra, yoga, karana and weekday.'], ['Sambaram', 'A festive celebration around a deity, a Telugu usage.'], ['Ekadashi', 'The 11th lunar day, observed with fasting, especially for Vishnu.'], ['Pournami', 'The full-moon day.']].map((a, k) => ({ i: 'gl' + k, t: a[0], s: 'Glossary', b: a[1] }));
+    const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const WD = [['Surya (the Sun)', 'Om Suryaya Namaha'], ['Shiva', 'Om Namah Shivaya'], ['Hanuman & Murugan', 'Om Sri Hanumate Namaha'], ['Vishnu & Ganesha', 'Om Namo Narayanaya'], ['Sai Baba & Guru', 'Om Sai Ram'], ['Lakshmi & Durga', 'Om Shreem Mahalakshmiyai Namaha'], ['Shani, Hanuman & Venkateswara', 'Om Namo Venkatesaya']];
+    const nearbar = '<div class="links" style="margin-bottom:.8rem"><a href="https://www.google.com/maps/search/Hindu+temple+near+me" target="_blank" rel="noopener">📍 Temples near me</a><a href="https://www.google.com/search?q=today+panchang" target="_blank" rel="noopener">🗓️ Today’s panchang</a></div>';
+    function tdyH() { const w = WD[new Date().getDay()]; return `<div class="card" style="margin:1rem 0"><div class="cb"><h3>🌅 Today’s deity</h3><p class="big">${w[0]}</p><p class="mantra">${w[1]}</p><p class="note">Weekday associations vary by region and family tradition.</p><div class="links"><a href="${yt(w[1])}" target="_blank" rel="noopener">▶️ Chant along</a><a href="https://www.google.com/search?q=today+panchang" target="_blank" rel="noopener">🗓️ Panchang</a></div></div></div>`; }
+    const QZ = [['Who is known as the remover of obstacles?', ['Ganesha', 'Hanuman', 'Brahma', 'Indra'], 0], ['How many beads are on a traditional japa mala?', ['27', '54', '108', '216'], 2], ['Which river flows beside Varanasi (Kashi)?', ['Godavari', 'Ganga', 'Kaveri', 'Narmada'], 1], ['Sabarimala is dedicated to which deity?', ['Ayyappa', 'Murugan', 'Rama', 'Shiva'], 0], ['The Rath Yatra is celebrated at which temple?', ['Tirumala', 'Puri Jagannath', 'Somnath', 'Madurai Meenakshi'], 1], ['Which festival is known as the festival of lights?', ['Ugadi', 'Makar Sankranti', 'Deepavali', 'Rama Navami'], 2], ['Maha Shivaratri honours which deity?', ['Vishnu', 'Shiva', 'Lakshmi', 'Ganesha'], 1], ['Which text records Krishna’s counsel to Arjuna?', ['Bhagavad Gita', 'Ramayana', 'Hanuman Chalisa', 'Puranas'], 0], ['What does “darshan” mean?', ['Fasting', 'Seeing the deity', 'Circling a shrine', 'Offering food'], 1], ['In which state is Kedarnath?', ['Himachal Pradesh', 'Uttarakhand', 'Kerala', 'Odisha'], 1]];
+    let qz = { i: 0, s: 0, a: -1 }, jrn = S('jrn', []);
+    function quizH() { const b = S('qbest', 0); if (qz.i >= QZ.length) return `<div class="card"><div class="cb"><h3>Quiz complete 🎉</h3><p class="big">${qz.s} / ${QZ.length}</p><p class="note">Your best: ${b}</p><div class="links"><button onclick="qr()">Play again</button></div></div></div>`; const q = QZ[qz.i]; return `<div class="card"><div class="cb"><p class="sub">Question ${qz.i + 1} of ${QZ.length} · Best ${b}</p><h3>${q[0]}</h3>${q[1].map((o, k) => `<p><button class="btn" style="width:100%;text-align:left;${qz.a >= 0 ? (k == q[2] ? 'background:#2e7d32;color:#fff' : k == qz.a ? 'background:#c62828;color:#fff' : '') : ''}" ${qz.a >= 0 ? 'disabled' : ''} onclick="qa(${k})">${o}</button></p>`).join('')}${qz.a >= 0 ? '<div class="links"><button onclick="qn()">Next →</button></div>' : ''}</div></div>`; }
+    function qa(k) { qz.a = k; if (k == QZ[qz.i][2]) qz.s++; r(); }
+    function qn() { qz.i++; qz.a = -1; if (qz.i >= QZ.length && qz.s > S('qbest', 0)) P('qbest', qz.s); r(); }
+    function qr() { qz = { i: 0, s: 0, a: -1 }; r(); }
+    function jrH() { return `<div class="card"><div class="cb"><h3>📔 Sadhana journal</h3><p class="note">Stays private on this device. Note a gratitude, a resolve or what you chanted today.</p><textarea id="jt" rows="4" style="width:100%;padding:.6rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></textarea><div class="links"><button onclick="jsave()">Save entry</button></div></div></div>` + jrn.map((e, k) => `<div class="card" style="margin-top:.7rem"><div class="cb"><p class="sub">${e.d}</p><p>${esc(e.t).replace(/\n/g, '<br>')}</p><div class="links"><button onclick="jdel(${k})">Delete</button></div></div></div>`).join(''); }
+    function jsave() { const t = $('#jt').value.trim(); if (!t) return; jrn.unshift({ d: new Date().toLocaleString(), t }); P('jrn', jrn); r(); }
+    function jdel(k) { jrn.splice(k, 1); P('jrn', jrn); r(); }
+    function fz(d) { const s = Math.min(22, Math.max(14, S('fz', 16) + d)); P('fz', s); document.body.style.fontSize = s + 'px'; }
+    document.body.style.fontSize = S('fz', 16) + 'px';
+    document.querySelector('.hero').insertAdjacentHTML('beforeend', '<div style="position:absolute;top:1rem;left:1rem"><button class="theme-btn" style="position:static" onclick="fz(-1)" aria-label="Smaller text">A−</button> <button class="theme-btn" style="position:static" onclick="fz(1)" aria-label="Larger text">A+</button></div>');
+    try { if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
+    
+    const TABS = [
+      ['home', '🏠 Home'], ['temples', '🛕 Temples (35+)'], ['poojas', '🪔 Poojas & Sambaram'],
+      ['gods', '🕉️ Gods & Mantras'], ['fest', '📅 Festivals'], ['media', '▶️ Videos & Songs'],
+      ['gallery', '🖼️ Photo Gallery'], ['lib', '📥 PDF / Word / PPT'], ['sci', '🔬 Science & Yoga'],
+      ['yoga', '🧘 Daily Yoga'], ['meditation', '🕯️ Meditation'], ['chants', '📿 Slokhas & Chanting'], ['plan', '🧳 Pilgrim Planner'], ['quiz', '🧠 Dharma Quiz'], ['gloss', '📖 Glossary'], ['journal', '📔 Journal'], ['japa', '📿 Japa'], ['saved', '♥ Saved']
+    ];
+    const ALL = Object.values(D).flat();
+
+    function card(x) {
+      const d = done[x.i] || [], f = fav.includes(x.i);
+      const L = [...(x.l || []).map(a => `<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`)];
+      if (x.q) L.push(`<a href="${mp(x.q)}" target="_blank" rel="noopener">📍 Map</a>`);
+      if (x.v) L.push(`<a href="${yt(x.v)}" target="_blank" rel="noopener">▶️ Videos</a>`);
+      L.push(`<button onclick="sh('${x.i}')">Share</button>`);
+      return `<article class="card">${x.im ? `<img src="${IMG[x.im] || ('assets/' + x.im + '.jpg')}" alt="${x.t}" loading="lazy" onerror="this.onerror=null;this.src='assets/temple-gopuram-banner.jpg'">` : ''}<div class="cb"><div class="row"><h3>${x.t}</h3><button class="ic" onclick="tf('${x.i}')" aria-label="Save">${f ? '♥' : '♡'}</button></div><p class="sub">${x.s || ''}</p><p>${x.b || ''}</p>${x.h ? `<p><b>How to visit:</b> ${x.h}</p>` : ''}${x.m ? `<p class="mantra">${x.m}</p>` : ''}${x.st ? `<div class="bar"><i style="width:${(d.length / x.st.length) * 100}%"></i></div><ol class="st">${x.st.map((s, k) => `<li><label><input type="checkbox" ${d.includes(k) ? 'checked' : ''} onchange="tg('${x.i}',${k})">${s}</label></li>`).join('')}</ol>` : ''}<div class="links">${L.join('')}</div></div></article>`;
+    }
+
+    const grid = a => a.length ? `<div class="grid">${a.map(card).join('')}</div>` : '<p>No saved items yet — tap ♡ on any card to bookmark it.</p>';
+    function tf(i) { fav = fav.includes(i) ? fav.filter(x => x !== i) : [...fav, i]; P('fav', fav); r(); }
+    function tg(i, k) { const d = done[i] || []; done[i] = d.includes(k) ? d.filter(x => x !== k) : [...d, k]; P('done', done); r(); }
+    function sh(i) { const x = ALL.find(a => a.i === i), t = x.t + ' — Sanatana Dharma Hub'; try { navigator.share ? navigator.share({ title: t, url: location.href }) : navigator.clipboard.writeText(t + ' ' + location.href); } catch (e) {} }
+    const key = d => d.toISOString().slice(0, 10);
+    function streak() { let n = 0, d = new Date(); if (!days.includes(key(d))) d.setDate(d.getDate() - 1); while (days.includes(key(d))) { n++; d.setDate(d.getDate() - 1); } return n; }
+    function today() { const t = key(new Date()); if (!days.includes(t)) days.push(t); P('days', days); r(); }
+    function jp() { jc.n++; if (jc.n >= 108) { jc.n = 0; jc.r++; try { navigator.vibrate && navigator.vibrate(200); } catch (e) {} } P('jc', jc); $('#jn').textContent = jc.n; $('#jr').textContent = jc.r; }
+
+    function r() {
+      const q = $('#q').value.trim().toLowerCase();
+      $('#nav').innerHTML = TABS.map(t => `<button class="${t[0] == tab && !q ? 'on' : ''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('');
+      let h = '';
+      if (q) {
+        const m = ALL.filter(x => JSON.stringify(x).toLowerCase().includes(q));
+        h = `<p>${m.length} result(s) for “${q.replace(/</g, '')}”</p>` + grid(m);
+      } else if (tab == 'home') {
+        const g = D.gods[Math.floor(Date.now() / 864e5) % D.gods.length];
+        h = `<div class="grid">
+          <div class="card"><div class="cb"><h3>Today’s Sacred Mantra</h3><p class="mantra big">${g.m}</p><p class="sub">${g.t} — ${g.s}</p><div class="links"><a href="${yt(g.v)}" target="_blank" rel="noopener">▶️ Listen &amp; Chant</a></div></div></div>
+          <div class="card"><div class="cb"><h3>Daily Spiritual Discipline Streak</h3><p class="big">🔥 ${streak()} day(s)</p><p class="note">${days.length} total day(s) of sadhana logged</p><div class="links"><button onclick="today()">✓ I Practised Today</button></div></div></div>
+          <div class="card"><div class="cb"><h3>108 Japa Mala Counter</h3><p class="big">📿 ${jc.r} round(s)</p><p class="note">Current count: ${jc.n} / 108</p><div class="links"><button onclick="go('japa')">Open Japa Counter</button></div></div></div>
+        </div>
+        ${tdyH()}<div class="card"><div class="cb"><h3>🌺 A simple daily sadhana rhythm</h3><p>Begin with a clean space, a short prayer, gentle movement, quiet meditation, one chosen mantra and a small act of service. Adapt practices to your family tradition, health and available time.</p><p class="note">Ritual details differ by sampradaya, region, temple and family. Follow your acharya/archaka for formal rites.</p></div></div><div class="tiles">${TABS.slice(1).map(t => `<button class="tile" onclick="go('${t[0]}')"><div class="big">${t[1].split(' ')[0]}</div>${t[1].split(' ').slice(1).join(' ')}</button>`).join('')}</div>`;
+      } else if (tab == 'temples') {
+        const S2 = ['All', ...new Set(D.temples.map(x => x.s.split(' · ')[0]))];
+        h = nearbar + `<div class="chips">${S2.map(s => `<button class="${s == st ? 'on' : ''}" onclick="st='${s}';r()">${s}</button>`).join('')}</div>` + grid(D.temples.filter(x => st == 'All' || x.s.startsWith(st)));
+      } else if (tab == 'japa') {
+        h = `<div style="text-align:center;padding:1.5rem 0"><select id="jm" onchange="jm=this.value" class="btn">${D.gods.map(g => `<option ${g.m == jm ? 'selected' : ''}>${g.m}</option>`).join('')}</select><button class="jp" onclick="jp()"><span id="jn">${jc.n}</span></button><p>Completed 108-bead Malas: <b id="jr">${jc.r}</b></p><button class="btn" onclick="jc={n:0,r:0};P('jc',jc);r()">Reset Counter</button></div>`;
+      } else if (tab == 'quiz') { h = quizH();
+      } else if (tab == 'journal') { h = jrH();
+      } else if (tab == 'saved') {
+        h = grid(ALL.filter(x => fav.includes(x.i)));
+      } else {
+        h = grid(D[tab]);
+      }
+      $('#v').innerHTML = h;
+    }
+    function go(t) { tab = t; $('#q').value = ''; r(); scrollTo(0, 0); }
+    $('#q').oninput = r;
+    r();
+  </script>
+</body>
+</html>
